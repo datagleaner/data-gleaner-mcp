@@ -19,7 +19,7 @@ Two ways to sign in:
 
 Runs are billed to your own Apify account at the prices below. Apify's free plan includes monthly usage credit, which covers a first test.
 
-Want only one tool? Keep just that Actor in the `tools=` list, for example `https://mcp.apify.com/?tools=datagleaner/website-contact-details-scraper,datagleaner/team-page-contacts,datagleaner/company-domain-finder,datagleaner/google-maps-leads,datagleaner/youtube-channel-contacts,datagleaner/weibo-scraper,datagleaner/wechat-articles,datagleaner/google-play-scraper,datagleaner/youtube-comments-scraper,datagleaner/xiaohongshu-rednote-scraper,datagleaner/tiktok-contacts,datagleaner/company-enrichment-by-domain,datagleaner/bio-link-email-finder,datagleaner/aliexpress-scraper`.
+Want only one tool? Keep just that Actor in the `tools=` list, for example `https://mcp.apify.com/?tools=datagleaner/website-contact-details-scraper`.
 
 ### Claude Code
 
