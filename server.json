@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.datagleaner/data-gleaner-mcp",
   "title": "Data Gleaner",
-  "description": "Pay-per-result web data tools: company contacts and emails, leads, company websites, apps.",
+  "description": "Pay-per-result web data tools: company contacts and emails, leads, company websites.",
   "version": "1.2.4",
   "websiteUrl": "https://apify.com/datagleaner",
   "repository": {
@@ -12,7 +12,7 @@
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://mcp.apify.com/?tools=datagleaner/website-contact-details-scraper,datagleaner/team-page-contacts,datagleaner/google-maps-leads,datagleaner/google-play-scraper,datagleaner/company-enrichment-by-domain,datagleaner/company-domain-finder",
+      "url": "https://mcp.apify.com/?tools=datagleaner/website-contact-details-scraper,datagleaner/team-page-contacts,datagleaner/company-enrichment-by-domain,datagleaner/company-domain-finder,datagleaner/website-screenshot-pdf,datagleaner/cheap-website-email-extractor",
       "headers": [
         {
           "name": "Authorization",

@@ -4,7 +4,7 @@
 
 Setup guide with install steps for Claude Code, Claude, Cursor and VS Code: [Data Gleaner MCP server guide](https://keencrest-guides.web.app/data-gleaner-mcp-server.html).
 
-Six web data tools for AI agents, served as one remote MCP server, led by Company Contact Details & Website Email Finder ($5 per 1,000 sites with an email). Company contacts: website emails, team pages and decision makers, Google Maps leads with emails, company enrichment by domain, company name to official website. Also Google Play app details. You pay per result returned, nothing to install and nothing to host.
+Six web data tools for AI agents, served as one remote MCP server, led by Company Contact Details & Website Email Finder ($5 per 1,000 sites with an email). Company contacts: website emails, team pages and decision makers, company enrichment by domain, company name to official website. Also a budget email extractor and website screenshots or PDFs. You pay per result returned, nothing to install and nothing to host.
 
 The tools are [Data Gleaner](https://apify.com/datagleaner) Actors on Apify, served through Apify's official hosted MCP server at `mcp.apify.com`. This repository holds the connection configs and the registry metadata; there is no code to run.
 
@@ -13,7 +13,7 @@ The tools are [Data Gleaner](https://apify.com/datagleaner) Actors on Apify, ser
 One URL exposes only the Data Gleaner tools:
 
 ```
-https://mcp.apify.com/?tools=datagleaner/website-contact-details-scraper,datagleaner/team-page-contacts,datagleaner/google-maps-leads,datagleaner/google-play-scraper,datagleaner/company-enrichment-by-domain,datagleaner/company-domain-finder
+https://mcp.apify.com/?tools=datagleaner/website-contact-details-scraper,datagleaner/team-page-contacts,datagleaner/company-enrichment-by-domain,datagleaner/company-domain-finder,datagleaner/website-screenshot-pdf,datagleaner/cheap-website-email-extractor
 ```
 
 Two ways to sign in:
@@ -28,7 +28,7 @@ Want only one tool? Keep just that Actor in the `tools=` list, for example `http
 ### Claude Code
 
 ```bash
-claude mcp add --transport http data-gleaner "https://mcp.apify.com/?tools=datagleaner/website-contact-details-scraper,datagleaner/team-page-contacts,datagleaner/google-maps-leads,datagleaner/google-play-scraper,datagleaner/company-enrichment-by-domain,datagleaner/company-domain-finder"
+claude mcp add --transport http data-gleaner "https://mcp.apify.com/?tools=datagleaner/website-contact-details-scraper,datagleaner/team-page-contacts,datagleaner/company-enrichment-by-domain,datagleaner/company-domain-finder,datagleaner/website-screenshot-pdf,datagleaner/cheap-website-email-extractor"
 ```
 
 With a token instead of OAuth, add `--header "Authorization: Bearer $APIFY_TOKEN"`.
@@ -47,7 +47,7 @@ To use a token instead, put this in `claude_desktop_config.json` (it runs the `m
       "args": [
         "-y",
         "mcp-remote",
-        "https://mcp.apify.com/?tools=datagleaner/website-contact-details-scraper,datagleaner/team-page-contacts,datagleaner/google-maps-leads,datagleaner/google-play-scraper,datagleaner/company-enrichment-by-domain,datagleaner/company-domain-finder",
+        "https://mcp.apify.com/?tools=datagleaner/website-contact-details-scraper,datagleaner/team-page-contacts,datagleaner/company-enrichment-by-domain,datagleaner/company-domain-finder,datagleaner/website-screenshot-pdf,datagleaner/cheap-website-email-extractor",
         "--header",
         "Authorization:${AUTH_HEADER}"
       ],
@@ -65,7 +65,7 @@ To use a token instead, put this in `claude_desktop_config.json` (it runs the `m
 {
   "mcpServers": {
     "data-gleaner": {
-      "url": "https://mcp.apify.com/?tools=datagleaner/website-contact-details-scraper,datagleaner/team-page-contacts,datagleaner/google-maps-leads,datagleaner/google-play-scraper,datagleaner/company-enrichment-by-domain,datagleaner/company-domain-finder"
+      "url": "https://mcp.apify.com/?tools=datagleaner/website-contact-details-scraper,datagleaner/team-page-contacts,datagleaner/company-enrichment-by-domain,datagleaner/company-domain-finder,datagleaner/website-screenshot-pdf,datagleaner/cheap-website-email-extractor"
     }
   }
 }
@@ -82,7 +82,7 @@ For a token instead of OAuth, add `"headers": { "Authorization": "Bearer ${env:A
   "servers": {
     "data-gleaner": {
       "type": "http",
-      "url": "https://mcp.apify.com/?tools=datagleaner/website-contact-details-scraper,datagleaner/team-page-contacts,datagleaner/google-maps-leads,datagleaner/google-play-scraper,datagleaner/company-enrichment-by-domain,datagleaner/company-domain-finder",
+      "url": "https://mcp.apify.com/?tools=datagleaner/website-contact-details-scraper,datagleaner/team-page-contacts,datagleaner/company-enrichment-by-domain,datagleaner/company-domain-finder,datagleaner/website-screenshot-pdf,datagleaner/cheap-website-email-extractor",
       "headers": { "Authorization": "Bearer ${input:apify-token}" }
     }
   },
@@ -105,11 +105,11 @@ Each Actor is one tool, named like `datagleaner--website-contact-details-scraper
 | Tool (Actor) | What it returns | Price |
 | --- | --- | --- |
 | [Company Contact Details & Website Email Finder](https://apify.com/datagleaner/website-contact-details-scraper) | Emails, E.164 phone numbers, social profiles, contact forms and addresses from company websites, each with its source page | $5 per 1,000 websites where an email is found; every other site is free |
-| [Company Executives & Decision Makers](https://apify.com/datagleaner/team-page-contacts) | Named people from a company's own team, about, leadership and Impressum pages, with title, seniority, LinkedIn and published email; never guesses emails | $0.004 per person |
-| [Google Maps Leads Scraper](https://apify.com/datagleaner/google-maps-leads) | Local businesses by category and city: name, address, phone, website, rating, plus emails, socials and named decision makers | $0.0015 per place, plus per-contact events |
-| [Google Play Scraper](https://apify.com/datagleaner/google-play-scraper) | App details, developer apps, installs, rating and developer email | $0.0003 per app, $0.0001 per review |
+| [Company Executives & Decision Makers](https://apify.com/datagleaner/team-page-contacts) | Named people from a company's own team, about, leadership and Impressum pages, with title, seniority, LinkedIn and published email; never guesses emails | $0.008 per person |
 | [Company Enrichment by Domain](https://apify.com/datagleaner/company-enrichment-by-domain) | Name, description, logo, official social profiles, email, phone, address and founding date per domain | $0.002 per enriched company |
-| [Company Domain Finder](https://apify.com/datagleaner/company-domain-finder) | Company name (plus optional country or city) to official website and domain, with confidence score, method, logo URL and LinkedIn company page; each site checked on its own home page | $0.0008 per company found ($0.80 per 1,000); names not found are free |
+| [Company Domain Finder](https://apify.com/datagleaner/company-domain-finder) | Company name (plus optional country or city) to official website and domain, with confidence score, method, logo URL and LinkedIn company page; each site checked on its own home page | $0.001 per company found ($1.00 per 1,000); names not found are free |
+| [Cheap Website Email Extractor](https://apify.com/datagleaner/cheap-website-email-extractor) | One role inbox (info@, sales@) per website, from its homepage or one contact page | From $0.60 per 1,000 websites with an email ($0.90 on the Free plan); every other site is free |
+| [Website Screenshot & PDF](https://apify.com/datagleaner/website-screenshot-pdf) | A public web page as a PNG or JPEG screenshot or a PDF, with a direct file link | $0.003 per page captured, less on higher Apify plans; failed pages are free |
 
 Each Actor also runs with no input, returning a small built-in example of at most five results, so an agent can see the output shape for a few cents at most.
 
@@ -118,7 +118,7 @@ Each Actor also runs with no input, returning a small built-in example of at mos
 - "Find the contact email and phone for these 50 company domains."
 - "Who are the CEO and founders of these 200 companies, with LinkedIn pages?"
 - "Turn this list of company names into official websites, then find their emails."
-- "List dentists in Austin with phone, website, email and the owner's name."
+- "Save a full-page screenshot of each of these 20 landing pages."
 
 ## Files
 
