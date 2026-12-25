@@ -8,6 +8,12 @@ Six web data tools for AI agents, served as one remote MCP server, led by Compan
 
 The tools are [Data Gleaner](https://apify.com/datagleaner) Actors on Apify, served through Apify's official hosted MCP server at `mcp.apify.com`. This repository holds the connection configs and the registry metadata; there is no code to run.
 
+## How clients see the tools
+
+Apify's server sets each tool's name, title and safety hints; Data Gleaner cannot change them. Every Data Gleaner tool is marked `readOnlyHint: false`, `destructiveHint: true` and `openWorldHint: true`, because a call starts a paid run in your Apify account. Most clients therefore ask before each run. The tools read public web pages and store results in your Apify account. They do not change the websites they read.
+
+The per-Actor tools have no spending limit in their input. To cap a run, add `call-actor` to the `tools` list and set `callOptions.maxTotalChargeUsd`.
+
 ## Connect
 
 One URL exposes only the Data Gleaner tools:
@@ -105,11 +111,11 @@ Each Actor is one tool, named like `datagleaner--website-contact-details-scraper
 | Tool (Actor) | What it returns | Price |
 | --- | --- | --- |
 | [Company Contact Details & Website Email Finder](https://apify.com/datagleaner/website-contact-details-scraper) | Emails, E.164 phone numbers, social profiles, contact forms and addresses from company websites, each with its source page | $5 per 1,000 websites where an email is found; every other site is free |
-| [Company Executives & Decision Makers](https://apify.com/datagleaner/team-page-contacts) | Named people from a company's own team, about, leadership and Impressum pages, with title, seniority, LinkedIn and published email; never guesses emails | $0.004 per person |
+| [Company Executives & Decision Makers](https://apify.com/datagleaner/team-page-contacts) | Named people from a company's own team, about and leadership pages, with title, seniority, LinkedIn and published email; never guesses emails. Never for German, Austrian, Swiss or Liechtenstein sites, and never from a legal notice | $0.004 per person |
 | [Company Enrichment by Domain](https://apify.com/datagleaner/company-enrichment-by-domain) | Name, description, logo, official social profiles, email, phone, address and founding date per domain | $0.002 per enriched company |
 | [Company Domain Finder](https://apify.com/datagleaner/company-domain-finder) | Company name (plus optional country or city) to official website and domain, with confidence score, method, logo URL and LinkedIn company page; each site checked on its own home page | $0.001 per company found ($1.00 per 1,000); names not found are free |
 | [Cheap Website Email Extractor](https://apify.com/datagleaner/cheap-website-email-extractor) | One role inbox (info@, sales@) per website, from its homepage or one contact page | From $0.60 per 1,000 websites with an email ($0.90 on the Free plan); every other site is free |
-| [Website Screenshot & PDF](https://apify.com/datagleaner/website-screenshot-pdf) | A public web page as a PNG or JPEG screenshot or a PDF, with a direct file link | $0.003 per page captured, less on higher Apify plans; failed pages are free |
+| [Website Screenshot & PDF](https://apify.com/datagleaner/website-screenshot-pdf) | A public web page as a PNG or JPEG screenshot or a PDF, with a link to the file (it may need your Apify token) | $0.003 per page captured, less on higher Apify plans; failed pages are free |
 
 Each Actor also runs with no input, returning a small built-in example of at most five results, so an agent can see the output shape for a few cents at most.
 
