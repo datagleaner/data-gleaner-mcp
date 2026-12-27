@@ -4,7 +4,7 @@
 
 Setup guide with install steps for Claude Code, Claude, Cursor and VS Code: [Data Gleaner MCP server guide](https://keencrest-guides.web.app/data-gleaner-mcp-server.html).
 
-Six web data tools for AI agents, served as one remote MCP server, led by Company Contact Details & Website Email Finder ($5 per 1,000 sites with an email). Company contacts: website emails, team pages and decision makers, company enrichment by domain, company name to official website. Also a budget email extractor and website screenshots or PDFs. You pay per result returned, nothing to install and nothing to host.
+Five web data tools for AI agents, served as one remote MCP server, led by Company Contact Details & Website Email Finder ($5 per 1,000 sites with an email). Company contacts: website emails, team pages and decision makers, company enrichment by domain, company name to official website. Also a budget email extractor. You pay per result returned, nothing to install and nothing to host.
 
 The tools are [Data Gleaner](https://apify.com/datagleaner) Actors on Apify, served through Apify's official hosted MCP server at `mcp.apify.com`. This repository holds the connection configs and the registry metadata; there is no code to run.
 
@@ -19,7 +19,7 @@ The per-Actor tools have no spending limit in their input. To cap a run, add `ca
 One URL exposes only the Data Gleaner tools:
 
 ```
-https://mcp.apify.com/?tools=datagleaner/website-contact-details-scraper,datagleaner/team-page-contacts,datagleaner/company-enrichment-by-domain,datagleaner/company-domain-finder,datagleaner/website-screenshot-pdf,datagleaner/cheap-website-email-extractor
+https://mcp.apify.com/?tools=datagleaner/website-contact-details-scraper,datagleaner/team-page-contacts,datagleaner/company-enrichment-by-domain,datagleaner/company-domain-finder,datagleaner/cheap-website-email-extractor
 ```
 
 Two ways to sign in:
@@ -34,7 +34,7 @@ Want only one tool? Keep just that Actor in the `tools=` list, for example `http
 ### Claude Code
 
 ```bash
-claude mcp add --transport http data-gleaner "https://mcp.apify.com/?tools=datagleaner/website-contact-details-scraper,datagleaner/team-page-contacts,datagleaner/company-enrichment-by-domain,datagleaner/company-domain-finder,datagleaner/website-screenshot-pdf,datagleaner/cheap-website-email-extractor"
+claude mcp add --transport http data-gleaner "https://mcp.apify.com/?tools=datagleaner/website-contact-details-scraper,datagleaner/team-page-contacts,datagleaner/company-enrichment-by-domain,datagleaner/company-domain-finder,datagleaner/cheap-website-email-extractor"
 ```
 
 With a token instead of OAuth, add `--header "Authorization: Bearer $APIFY_TOKEN"`.
@@ -53,7 +53,7 @@ To use a token instead, put this in `claude_desktop_config.json` (it runs the `m
       "args": [
         "-y",
         "mcp-remote",
-        "https://mcp.apify.com/?tools=datagleaner/website-contact-details-scraper,datagleaner/team-page-contacts,datagleaner/company-enrichment-by-domain,datagleaner/company-domain-finder,datagleaner/website-screenshot-pdf,datagleaner/cheap-website-email-extractor",
+        "https://mcp.apify.com/?tools=datagleaner/website-contact-details-scraper,datagleaner/team-page-contacts,datagleaner/company-enrichment-by-domain,datagleaner/company-domain-finder,datagleaner/cheap-website-email-extractor",
         "--header",
         "Authorization:${AUTH_HEADER}"
       ],
@@ -71,7 +71,7 @@ To use a token instead, put this in `claude_desktop_config.json` (it runs the `m
 {
   "mcpServers": {
     "data-gleaner": {
-      "url": "https://mcp.apify.com/?tools=datagleaner/website-contact-details-scraper,datagleaner/team-page-contacts,datagleaner/company-enrichment-by-domain,datagleaner/company-domain-finder,datagleaner/website-screenshot-pdf,datagleaner/cheap-website-email-extractor"
+      "url": "https://mcp.apify.com/?tools=datagleaner/website-contact-details-scraper,datagleaner/team-page-contacts,datagleaner/company-enrichment-by-domain,datagleaner/company-domain-finder,datagleaner/cheap-website-email-extractor"
     }
   }
 }
@@ -88,7 +88,7 @@ For a token instead of OAuth, add `"headers": { "Authorization": "Bearer ${env:A
   "servers": {
     "data-gleaner": {
       "type": "http",
-      "url": "https://mcp.apify.com/?tools=datagleaner/website-contact-details-scraper,datagleaner/team-page-contacts,datagleaner/company-enrichment-by-domain,datagleaner/company-domain-finder,datagleaner/website-screenshot-pdf,datagleaner/cheap-website-email-extractor",
+      "url": "https://mcp.apify.com/?tools=datagleaner/website-contact-details-scraper,datagleaner/team-page-contacts,datagleaner/company-enrichment-by-domain,datagleaner/company-domain-finder,datagleaner/cheap-website-email-extractor",
       "headers": { "Authorization": "Bearer ${input:apify-token}" }
     }
   },
@@ -115,7 +115,6 @@ Each Actor is one tool, named like `datagleaner--website-contact-details-scraper
 | [Company Enrichment by Domain](https://apify.com/datagleaner/company-enrichment-by-domain) | Name, description, logo, official social profiles, email, phone, address and founding date per domain | $0.002 per enriched company |
 | [Company Domain Finder](https://apify.com/datagleaner/company-domain-finder) | Company name (plus optional country or city) to official website and domain, with confidence score, method, logo URL and LinkedIn company page; each site checked on its own home page | $0.001 per company found ($1.00 per 1,000); names not found are free |
 | [Cheap Website Email Extractor](https://apify.com/datagleaner/cheap-website-email-extractor) | One role inbox (info@, sales@) per website, from its homepage or one contact page | From $0.60 per 1,000 websites with an email ($0.90 on the Free plan); every other site is free |
-| [Website Screenshot & PDF](https://apify.com/datagleaner/website-screenshot-pdf) | A public web page as a PNG or JPEG screenshot or a PDF, with a link to the file (it may need your Apify token) | $0.003 per page captured, less on higher Apify plans; failed pages are free |
 
 Each Actor also runs with no input, returning a small built-in example of at most five results, so an agent can see the output shape for a few cents at most.
 
@@ -124,7 +123,6 @@ Each Actor also runs with no input, returning a small built-in example of at mos
 - "Find the contact email and phone for these 50 company domains."
 - "Who are the CEO and founders of these 200 companies, with LinkedIn pages?"
 - "Turn this list of company names into official websites, then find their emails."
-- "Save a full-page screenshot of each of these 20 landing pages."
 
 ## Files
 
