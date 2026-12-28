@@ -130,6 +130,8 @@ Each Actor also runs with no input, returning a small built-in example of at mos
 - `glama.json`: maintainer claim for [Glama](https://glama.ai/mcp/servers).
 - `llms-install.md`: setup steps for agents such as Cline that install servers from a README.
 
+**Acceptable use:** do not use the results to send unsolicited commercial messages where the law forbids it; see [Responsible use](https://apify.com/datagleaner/website-contact-details-scraper#responsible-use).
+
 ## Support
 
 Open an issue here, or use the Issues tab on any Actor's Apify Store page. Data Gleaner is an independent Apify Store developer; Apify runs the MCP server and the billing.
